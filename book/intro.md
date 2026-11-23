@@ -10,11 +10,12 @@
 
 ---
 
-I am a PhD candidate in Computer Science and Engineering at the University at Buffalo, SUNY, advised by [Dr. Vishnu Lokhande](https://vlokhande-ub.github.io). I am currently a Research Scientist Intern at [Adobe Research](https://research.adobe.com/).
-
-```{admonition} Currently on the job market
+```{admonition} Open to postdoctoral and research scientist positions starting May 2027
 :class: important
-I am actively looking for **postdoctoral** and **research scientist** positions starting **December 2026**. Please email me at <a href="mailto:devulapa@buffalo.edu">devulapa@buffalo.edu</a> or <a href="mailto:devulapally.phd@gmail.com">devulapally.phd@gmail.com</a>.
+
+:::{div} jm-contact
+{octicon}`mail;1em;sd-mr-1` [devulapa@buffalo.edu](mailto:devulapa@buffalo.edu) &nbsp;&middot;&nbsp; [devulapally.phd@gmail.com](mailto:devulapally.phd@gmail.com)
+:::
 
 <div class="ie-cols">
   <div>
@@ -33,21 +34,21 @@ I am actively looking for **postdoctoral** and **research scientist** positions 
     <div class="ie-entry">
       <img class="ie-logo" src="figures/images/adobe_mark.png" alt="Adobe Research">
       <div>
-        <div class="ie-title">Research Scientist Intern, <strong>2026 - Present</strong></div>
+        <div class="ie-title">Research Scientist Intern, <strong>May 2026 - Nov 2026</strong></div>
         <div class="ie-note">Shipping a multimodal watermarking model.</div>
       </div>
     </div>
     <div class="ie-entry">
       <img class="ie-logo" src="figures/images/cvml_logo.png" alt="CVML Lab">
       <div>
-        <div class="ie-title">Ph.D. Research Assistant, <strong>2024 - Present</strong></div>
+        <div class="ie-title">Ph.D. Research Assistant, <strong>May 2024 - May 2027</strong></div>
         <div class="ie-note">Published at <strong>CVPR 26, ICCV 25, AAAI 26, WACV 26</strong> and <strong>CoLM 26</strong>.</div>
       </div>
     </div>
     <div class="ie-entry">
       <img class="ie-logo" src="figures/images/cbt_logo.png" alt="Carbynetech">
       <div>
-        <div class="ie-title">Senior Data Scientist, <strong>2020 - 2022</strong></div>
+        <div class="ie-title">Senior Data Scientist, <strong>Jun 2020 - Jul 2022</strong></div>
         <div class="ie-note">Production AI for Unilever, BOSCH and DOLE.</div>
       </div>
     </div>
@@ -55,71 +56,15 @@ I am actively looking for **postdoctoral** and **research scientist** positions 
 </div>
 ```
 
-```{admonition} Research Focus
-:class: tip
-My research focuses on [controlling diffusion models](https://slides.com/naresh-devula/phd-dissertation-slides) during generation to address challenges in:
+I am a PhD candidate in Computer Science and Engineering at the University at Buffalo, SUNY, advised by [Dr. Vishnu Lokhande](https://vlokhande-ub.github.io), and a Research Scientist Intern at [Adobe Research](https://research.adobe.com/). My research is on [controlling diffusion models](https://slides.com/naresh-devula/phd-dissertation-slides) during generation, so that what they create can be traced, explained and trusted: provenance, interpretability and reliability. During my MS at UB, I worked on [robust multimodal learning](https://cse.buffalo.edu/tech-reports/2024-11.pdf) with [Dr. Junsong Yuan](https://cse.buffalo.edu/~jsyuan/) and [Dr. Sreyasee Das Bhattacharjee](https://cse.buffalo.edu/~sreyasee/). I completed my undergraduate degree in Mechanical Engineering at NIT Tiruchirappalli.
 
-::::{div} lead-terms
-:::{div} lt-col lt-1
-{octicon}`shield-lock;1.45em;sd-text-primary`
+## Research Focus
 
-AI Provenance and AI Safety
-:::
-:::{div} lt-col lt-2
-{octicon}`telescope;1.45em;sd-text-info`
-
-Explain Model Representations
-:::
-:::{div} lt-col lt-3
-{octicon}`check-circle;1.45em;sd-text-success`
-
-Improve Reliability
-:::
-::::
-
-:::{div} lead-sub
-My work spans images, video, and language, including text-to-image diffusion models, diffusion language models, and diffusion vision-language models.
-:::
-
-::::{grid} 1
-:gutter: 3
-
-:::{grid-item-card} {octicon}`shield-lock;1.15em;sd-text-primary sd-mr-2` AI Provenance and AI Safety: Watermarking and Content Protection
-:shadow: sm
-
-Establish provenance for generated media and protect content against unauthorized personalization.
-
-+++
-{bdg-dark}`ICCV 2025` <img class="aff-logo" src="figures/images/adobe_corp.png" alt="Adobe Research" title="Adobe Research"> [Your Text Encoder can be an Object-Level Watermarking Controller](https://research.adobe.com/publication/your-text-encoder-can-be-an-object-level-watermarking-controller/)
-
-{bdg-dark}`ACM MM 2025` <img class="aff-logo" src="figures/images/adobe_corp.png" alt="Adobe Research" title="Adobe Research"> <img class="aff-logo" src="figures/images/cvg_logo.png" alt="CVG" title="Computer Vision Group, UMBC"> [Protecting against Unauthorized Latent Diffusion Personalization through Trajectory Shifted Perturbations](https://dl.acm.org/doi/10.1145/3746027.3755112)
-:::
-
-:::{grid-item-card} {octicon}`telescope;1.15em;sd-text-info sd-mr-2` Interpretability: Representations to Textual Explanations
-:shadow: sm
-
-Uncover representations underlying a model's outputs and turn them into textual explanations.
-
-+++
-{bdg-dark}`CVPR 2026` <img class="aff-logo" src="figures/images/adobe_corp.png" alt="Adobe Research" title="Adobe Research"> [Interpretable Hard Prompt Inversion made Edit-Friendly via Token-to-Token Similarity Reduction in dLLMs](https://openaccess.thecvf.com/content/CVPR2026/papers/Devulapally_Interpretable_Prompts_made_Edit-Friendly_Token-to-Token_Similarity_Reduction_in_dLLMs_for_CVPR_2026_paper.pdf)
-:::
-
-:::{grid-item-card} {octicon}`check-circle;1.15em;sd-text-success sd-mr-2` Reliability: Hallucination Mitigation
-:shadow: sm
-
-Detect and correct hallucinations during generation in diffusion models (image and text generation).
-
-+++
-{bdg-dark}`CoLM 2026` <img class="aff-logo" src="figures/images/asu_logo.png" alt="Arizona State University" title="Arizona State University"> [OSCAR: Orchestrated Self-verification and Cross-path Refinement](https://arxiv.org/abs/2604.01624)
-
-{bdg-dark}`Preprint` <img class="aff-logo" src="figures/images/ub_logo.png" alt="University at Buffalo" title="University at Buffalo"> [Score-Control for Hallucination Reduction in Diffusion Models](https://arxiv.org/abs/2606.00377)
-:::
-
-::::
-```
-
-
-Previously, I completed my MS in Computer Science at the University at Buffalo, working on [robust multimodal learning](https://cse.buffalo.edu/tech-reports/2024-11.pdf) for video emotion recognition with [Dr. Junsong Yuan](https://cse.buffalo.edu/~jsyuan/) and [Dr. Sreyasee Das Bhattacharjee](https://cse.buffalo.edu/~sreyasee/), published at `ACM Multimedia 2023`, `BigMM 2023` and `ICME 2024`. Before graduate school I spent two and a half years as a Senior Data Scientist, building and deploying production machine learning systems. I studied Mechanical Engineering at NIT Tiruchirappalli.
+<!-- The research atlas from the publications page, without the paper list.
+     Drawn by _static/pub-map.js from publications.html, so it is edited there. -->
+<div id="pub-atlas-embed" class="pub-atlas-embed" data-src="publications.html">
+  <p class="pm-embed-fallback">My research focuses on controlling diffusion models during generation, for provenance, interpretability and reliability. See my <a href="publications.html">publications</a>.</p>
+</div>
 
 ## Collaborators
 
@@ -148,6 +93,28 @@ Previously, I completed my MS in Computer Science at the University at Buffalo, 
   </div>
   <div class="collab-col">
     <div class="collab-item">
+      <img class="collab-logo" src="figures/images/nvidia_logo.png" alt="NVIDIA" title="NVIDIA">
+      <a href="https://prashnani.github.io/" target="_blank" rel="noopener noreferrer">Dr. Ekta Prashnani</a>
+    </div>
+    <div class="collab-item">
+      <img class="collab-logo" src="figures/images/nvidia_logo.png" alt="NVIDIA" title="NVIDIA">
+      <a href="https://research.nvidia.com/person/joohwan-kim" target="_blank" rel="noopener noreferrer">Dr. Joohwan Kim</a>
+    </div>
+    <div class="collab-item">
+      <img class="collab-logo" src="figures/images/nvidia_logo.png" alt="NVIDIA" title="NVIDIA">
+      <a href="https://developer.nvidia.com/blog/author/jmin/" target="_blank" rel="noopener noreferrer">Dr. Jianyuan Min</a>
+    </div>
+    <div class="collab-item">
+      <img class="collab-logo" src="figures/images/nvidia_logo.png" alt="NVIDIA" title="NVIDIA">
+      <a href="https://developer.nvidia.com/blog/author/rpereira/" target="_blank" rel="noopener noreferrer">Rochelle Pereira</a>
+    </div>
+    <div class="collab-item">
+      <img class="collab-logo" src="figures/images/ub_logo.png" alt="University at Buffalo" title="University at Buffalo">
+      <a href="https://engineering.buffalo.edu/computer-science-engineering/people/faculty-directory/full-time.host.html/content/shared/engineering/computer-science-engineering/profiles/faculty/ladder/nwogu-ifeoma.detail.html" target="_blank" rel="noopener noreferrer">Dr. Ifeoma Nwogu</a>
+    </div>
+  </div>
+  <div class="collab-col">
+    <div class="collab-item">
       <img class="collab-logo" src="figures/images/ub_logo.png" alt="University at Buffalo" title="University at Buffalo">
       <a href="https://cse.buffalo.edu/~siweilyu/index.html" target="_blank" rel="noopener noreferrer">Dr. Siwei Lyu</a>
     </div>
@@ -168,81 +135,6 @@ Previously, I completed my MS in Computer Science at the University at Buffalo, 
       <a href="https://cse.buffalo.edu/~kaiyiji/" target="_blank" rel="noopener noreferrer">Dr. Kaiyi Ji</a>
     </div>
   </div>
-</div>
-
-<h2 id="publications"><a href="./publications.html">Publications</a></h2>
-
-<div class="pub-scroll" role="region" aria-label="Publications">
-    <div class="pub-item">
-      <span class="pub-venue">CVPR 2026</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Devulapally_Interpretable_Prompts_made_Edit-Friendly_Token-to-Token_Similarity_Reduction_in_dLLMs_for_CVPR_2026_paper.pdf">Interpretable Hard Prompt Inversion made Edit-Friendly via Token-to-Token Similarity Reduction in dLLMs</a></div>
-        <div class="pub-authors"><b>Naresh Kumar Devulapally</b>, Shruti Agarwal, Vishal Asnani, Vishnu Suresh Lokhande</div>
-      </div>
-    </div>
-    <div class="pub-item">
-      <span class="pub-venue">AAAI 2026</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/37481">Forget Less by Learning from Parents Through Hierarchical Relationships</a></div>
-        <div class="pub-authors">Arjun Ramesh Kaushik, <b>Naresh Kumar Devulapally</b>, Vishnu Suresh Lokhande, Nalini Ratha, Venugopal Govindaraju</div>
-      </div>
-    </div>
-    <div class="pub-item">
-      <span class="pub-venue">WACV 2026</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://openaccess.thecvf.com/content/WACV2026/html/Kaushik_Forget_Less_by_Learning_Together_through_Concept_Consolidation_WACV_2026_paper.html">Forget Less by Learning Together through Concept Consolidation</a></div>
-        <div class="pub-authors">Arjun Ramesh Kaushik, <b>Naresh Kumar Devulapally</b>, Vishnu Suresh Lokhande, Nalini Ratha, Venugopal Govindaraju</div>
-      </div>
-    </div>
-    <div class="pub-item">
-      <span class="pub-venue">CoLM 2026</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://arxiv.org/abs/2604.01624">OSCAR: Orchestrated Self-verification and Cross-path Refinement</a></div>
-        <div class="pub-authors">Yash Shah, Abhijit Chakraborty, <b>Naresh Kumar Devulapally</b>, Vishnu Suresh Lokhande, Vivek Gupta</div>
-      </div>
-    </div>
-    <div class="pub-item">
-      <span class="pub-venue">Preprint</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://arxiv.org/abs/2606.00377">Score-Control for Hallucination Reduction in Diffusion Models</a></div>
-        <div class="pub-authors">Mahesh Bhosale<span class="eq">*</span>, <b>Naresh Kumar Devulapally</b><span class="eq">*</span>, Abdul Wasi, Chau Pham, Vishnu Suresh Lokhande, David Doermann</div>
-      </div>
-    </div>
-    <div class="pub-item">
-      <span class="pub-venue">ACM MM 2025</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3746027.3755112">Protecting against Unauthorized Latent Diffusion Personalization through Trajectory Shifted Perturbations</a></div>
-        <div class="pub-authors"><b>Naresh Kumar Devulapally</b>, Shruti Agarwal, Tejas Gokhale, Vishnu Suresh Lokhande</div>
-      </div>
-    </div>
-    <div class="pub-item">
-      <span class="pub-venue">ICCV 2025</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Devulapally_Your_Text_Encoder_Can_Be_An_Object-Level_Watermarking_Controller_ICCV_2025_paper.html">Your Text Encoder Can Be An Object-Level Watermarking Controller</a></div>
-        <div class="pub-authors"><b>Naresh Kumar Devulapally</b>, Mingzhen Huang, Vishal Asnani, Shruti Agarwal, Siwei Lyu, Vishnu Suresh Lokhande</div>
-      </div>
-    </div>
-    <div class="pub-item">
-      <span class="pub-venue">ICME 2024</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://arxiv.org/abs/2402.10921">Adaptive Missing-Modality Emotion Recognition in Conversations via Joint Embedding Learning</a></div>
-        <div class="pub-authors"><b>Naresh Kumar Devulapally</b>, Sidharth Anand, Sreyasee Das Bhattacharjee, Junsong Yuan</div>
-      </div>
-    </div>
-    <div class="pub-item">
-      <span class="pub-venue">ACM MM 2023</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3581783.3612517">Multi-label Emotion Analysis in Conversation via Multimodal Knowledge Distillation</a></div>
-        <div class="pub-authors"><b>Naresh Kumar Devulapally</b>, Sidharth Anand, Sreyasee Das Bhattacharjee, Junsong Yuan</div>
-      </div>
-    </div>
-    <div class="pub-item">
-      <span class="pub-venue">BigMM 2023</span>
-      <div class="pub-body">
-        <div class="pub-title"><a href="https://ieeexplore.ieee.org/abstract/document/10411802">AMuSE: Adaptive Multimodal Analysis for Speaker Emotion Recognition in Group Conversations</a></div>
-        <div class="pub-authors"><b>Naresh Kumar Devulapally</b>, Sidharth Anand, Sreyasee Das Bhattacharjee, Junsong Yuan</div>
-      </div>
-    </div>
 </div>
 
 ## Teaching

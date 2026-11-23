@@ -359,92 +359,115 @@ html[data-theme="dark"] .bd-content div.cell_output img {
 }
 
 
+/* Publication cards: a fixed figure column and the text beside it. The text
+   sets the card's height and the figure stretches to fill that height. */
 .paper-entry {
-    display: flex;
-    align-items: flex-start;  /* <<< Ensures top alignment */
-    gap: 1rem;
-    margin: 2rem 0;
-    padding-bottom: 1rem;
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: stretch;
+    padding: 1.1rem 0;
     border-bottom: 1px solid var(--entry-divider-color, #ddd);
     font-family: "Source Sans 3", sans-serif;
   }
-  
-  /* Square image that aligns properly */
+
+  /* Most teasers here are square or tall (888x893, 760x1056, 240x399), a few
+     are wide (2621x718). Each is shown whole at its own proportions, as tall
+     as the card: a tall figure fills the height and is narrower, a wide one
+     fills the width. height: 0 + min-height: 100% stops the image's own pixel
+     size from making the card taller than its text. The tile behind it keeps
+     the column even from card to card. */
   .thumbnail {
-    width: 125px;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 8px;
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
-    flex-shrink: 0;
     display: block;
+    width: 100%;
+    height: 0;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+    object-fit: contain;
+    object-position: center;
+    background: var(--figure-tile, #f6f8fa);
+    border: 1px solid var(--entry-divider-color, #e6e9ee);
+    border-radius: 8px;
   }
-  
-  /* Make sure text block does not stretch weirdly */
+
   .paper-content {
     flex: 1;
-    display: block;  /* <<< Prevents centering */
+    min-width: 0;
   }
-  
+
   .paper-title {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 600;
+    line-height: 1.35;
     color: var(--text-primary, #1a1a1a);
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.25rem;
   }
-  
+
   .paper-title a {
     color: var(--link-color, #2F73C0);
     text-decoration: none;
   }
-  
+
   .paper-title a:hover {
     text-decoration: underline;
   }
 
+  .paper-authors {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--text-secondary, #444);
+    margin-bottom: 0.2rem;
+  }
+
+  .paper-authors b {
+    color: var(--text-primary, #000);
+  }
+
   .paper-venue {
-    font-size: 1.0rem;
+    font-size: 0.95rem;
     font-style: italic;
     color: var(--text-secondary, #666);
     margin-bottom: 0.4rem;
   }
-  
-  .paper-authors {
-    font-size: 1.0rem;
-    color: var(--text-secondary, #444);
-    margin-bottom: 0.4rem;
-    line-height: 1.4;
-  }
-  
-  .paper-authors b {
-    color: var(--text-primary, #000);
-  }
-  
+
   .corresponding {
     font-weight: bold;
     color: #dc3545;
     margin-left: 2px;
   }
-  
+
+  .paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
   .paper-links a {
     display: inline-block;
-    padding: 5px 12px;
-    margin: 4px 8px 0 0;
-    font-size: 0.95rem;
-    font-weight: 500;
+    padding: 1px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
     text-decoration: none;
-    border: 2px solid var(--button-border, #2F73C0);
-    border-radius: 8px;
+    border: 1px solid var(--button-border, #2F73C0);
+    border-radius: 6px;
     color: var(--button-border, #2F73C0);
     background-color: transparent;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
-  
+
   .paper-links a:hover {
     background-color: var(--button-border, #2F73C0);
     color: white;
   }
-  
+
+  /* Phone: the text is too tall beside a narrow column, so the figure goes
+     above it in a full-width tile of fixed height. */
+  @media (max-width: 620px) {
+    .paper-entry { grid-template-columns: minmax(0, 1fr); row-gap: 0.65rem; padding: 0.9rem 0; }
+    .thumbnail { height: 150px; min-height: 0; }
+  }
+
   /* Theme variables */
   html[data-theme="dark"] {
     --text-primary: #f1f1f1;
@@ -568,41 +591,43 @@ html[data-theme="dark"] .sd-card-footer .sd-badge.sd-bg-dark {
 .sd-card-title .sd-octicon { flex: 0 0 auto; }
 
 /* ==========================================================================
-   Collaborators: two centred columns, borderless, logo beside each name
+   Collaborators: three centred columns (Adobe and other universities,
+   NVIDIA, UB), borderless, logo beside each name
    ========================================================================== */
+/* Columns sit side by side when they fit and wrap, still centred, when the
+   text column is too narrow for three. That width depends on the sidebars as
+   well as the window, so this is left to flex-wrap rather than breakpoints. */
 .collab-cols {
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  justify-content: center;      /* centre the whole block on the page */
-  gap: 0.25rem 3.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 2rem;
+  max-width: 100%;
   margin: 1.2rem auto 1.8rem;
 }
 
-.collab-col { display: flex; flex-direction: column; }
+.collab-col { display: flex; flex-direction: column; min-width: 0; }
 
 .collab-item {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.6rem;
   padding: 0.34rem 0;
   line-height: 1.35;
+  white-space: nowrap;
 }
 
 /* Fixed box so names align despite very different logo aspect ratios */
 .collab-logo {
-  height: 1.6em;
-  width: 3.6em;
+  height: 1.5em;
+  width: 3.3em;
   object-fit: contain;
   object-position: left center;
   flex: 0 0 auto;
   opacity: 0.92;
 }
 
-.collab-item a { font-size: 1rem; font-weight: 600; }
-
-@media (max-width: 620px) {
-  .collab-cols { grid-template-columns: max-content; gap: 0; }
-}
+.collab-item a { font-size: 0.97rem; font-weight: 600; }
 
 /* ==========================================================================
    Headings: a touch smaller than the theme default
@@ -796,76 +821,12 @@ div.admonition p.admonition-title ~ * {
   margin-bottom: 0.15rem !important;
 }
 
+/* Job-market banner: the contact emails sit right under the title, centred. */
+.jm-contact { text-align: center; margin-top: 0.15rem; }
+.jm-contact p { margin: 0; }
+
 /* space above the Interests / Experience columns */
 .ie-cols { margin-top: 0.6rem; }
-
-/* ==========================================================================
-   Publications list on the landing page -- plain rows, no cards.
-   Venue sits in its own fixed column, centred both ways against the entry.
-   ========================================================================== */
-.pub-scroll {
-  max-height: 22rem;
-  overflow-y: auto;
-  /* same tint and border as .news-scroll so the two boxes read as siblings */
-  border: 1px solid rgba(47, 115, 192, 0.35);
-  border-radius: 10px;
-  padding: 0.55rem 0.9rem;
-  background: rgba(47, 115, 192, 0.03);
-}
-
-.pub-item {
-  display: flex;
-  align-items: center;          /* vertical centring of the venue */
-  gap: 0.9rem;
-  padding: 0.55rem 0;
-}
-.pub-item + .pub-item { border-top: 1px solid rgba(128, 128, 128, 0.14); }
-
-.pub-venue {
-  /* Matches the {bdg-dark} venue badges in the research-focus cards */
-  flex: 0 0 5.9rem;
-  align-self: center;
-  text-align: center;
-  font-family: "Fira Code", ui-monospace, monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  line-height: 1.3;
-  padding: 0.3em 0.55em;
-  border-radius: 5px;
-  background-color: #212529;
-  color: #ffffff;
-  white-space: nowrap;
-}
-
-html[data-theme="dark"] .pub-venue {
-  background-color: #2f3742;
-  color: #ccd4de;
-}
-
-/* Equal-contribution marker */
-.eq { font-weight: 600; }
-
-.pub-body { flex: 1 1 auto; min-width: 0; }
-
-.pub-title a {
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.pub-authors {
-  font-style: italic;
-  font-size: 0.82rem;
-  opacity: 0.68;
-  line-height: 1.45;
-  margin-top: 0.18rem;
-}
-
-@media (max-width: 560px) {
-  .pub-item { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
-  .pub-venue { text-align: left; flex-basis: auto; }
-}
 
 /* Research-card questions read as prompts, not statements */
 .admonition .sd-card-body > p.sd-card-text { font-style: italic; }
@@ -1098,7 +1059,7 @@ html[data-theme="dark"] .teach-role { background-color: #2f3742; color: #ccd4de;
 
 /* ==========================================================================
    Dark mode: admonitions carry a grey fill (--pst-color-on-background) that
-   reads as a raised slab. Drop it so they sit on the page like .pub-scroll,
+   reads as a raised slab. Drop it so they sit flat on the page,
    keeping the coloured left rule and the tinted title bar.
    ========================================================================== */
 html[data-theme="dark"] .admonition,
@@ -1263,3 +1224,7 @@ html[data-theme="dark"] .lead-terms .lt-3 p:last-child { color: #7fd4b4; }
   margin-top: -0.35rem !important;
 }
 
+
+/* Footer credit line (html.extra_footer in _config.yml). */
+.site-credit { margin: 0.2rem 0 0; font-size: 0.8rem; opacity: 0.7; }
+.site-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

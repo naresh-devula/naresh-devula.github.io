@@ -1,0 +1,528 @@
+/* Publications page: research atlas, filter chips and hover tip.
+   Behaviour lives in pub-map.js; the paper cards themselves are in color.css.
+
+   The atlas is one card that fits the text column: topic map and selected
+   paper side by side, with the dot legend and institution logos in a strip
+   along the bottom. On a narrow screen the three stack. */
+
+.pub-atlas {
+  --pm-ink: #1f2a3a;
+  --pm-muted: #6b7a90;
+  --pm-line: #e3e8ef;
+  --pm-surface: #ffffff;
+  --pm-soft: #f7f9fb;
+  --pm-accent: var(--button-border, #2F73C0);
+  --pm-first: #2f9e44;   /* first / co-first author */
+  --pm-co: #9aa3ad;      /* co-author */
+  --pm-review: #f76707;  /* under review */
+  display: none;
+  margin: 1.25rem 0 0.25rem;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--pm-surface);
+  border: 1px solid var(--pm-line);
+  border-radius: 14px;
+  font-family: "Source Sans 3", sans-serif;
+  color: var(--pm-ink);
+}
+.pub-atlas.pm-ready { display: block; }
+html[data-theme="dark"] .pub-atlas {
+  --pm-ink: #e6ebf2;
+  --pm-muted: #9aa7b8;
+  --pm-line: #2f3742;
+  --pm-surface: #171b21;
+  --pm-soft: #1c2128;
+  --pm-first: #51cf66;
+  --pm-co: #868e96;
+  --pm-review: #ff922b;
+}
+
+.pm-grid { display: grid; grid-template-columns: 1fr; }
+.pm-detail { border-top: 1px solid var(--pm-line); }
+@container (min-width: 600px) {
+  /* A fixed height, so the card does not grow or shrink as different papers
+     are selected; the panel scrolls if a paper ever needs more room. */
+  .pm-grid { grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: 452px; }
+  .pm-detail { border-top: 0; border-left: 1px solid var(--pm-line); }
+  .pm-detail-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .pub-map svg { min-height: 0; }
+}
+
+/* ---------- map ---------- */
+.pub-map { position: relative; display: flex; flex-direction: column; padding: 6px; }
+.pub-map svg { display: block; flex: 1 1 auto; width: 100%; height: 100%; }
+
+/* Plain alpha blending keeps overlaps pastel; multiply turned them brown. */
+.pm-region { fill-opacity: 0.5; cursor: pointer; transition: fill-opacity 0.25s; }
+.pm-region.is-active { fill-opacity: 0.8; }
+.pm-region.is-dim { fill-opacity: 0.12; }
+
+.pm-label {
+  font: 700 12.5px "Source Sans 3", sans-serif;  /* size set per screen by pub-map.js */
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: var(--pm-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  cursor: pointer;
+  /* Cloud colours are too light to read as text, so labels and tags use a
+     darker shade of them here and a lighter one on a dark page. */
+  fill: color-mix(in srgb, var(--c) 72%, #000);
+}
+
+.pm-dot {
+  stroke: var(--pm-surface);
+  stroke-width: 2px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.pm-dot.is-first { fill: var(--pm-first); }
+.pm-dot.is-co { fill: var(--pm-co); }
+.pm-dot.is-review { fill: var(--pm-review); }
+.pm-dot:hover, .pm-dot.is-active { stroke: var(--pm-ink); stroke-width: 3px; }
+.pm-dot.is-dim, .pm-dot.is-org-off { opacity: 0.18; }
+
+/* On a dark page, screen keeps overlaps glowing instead of going grey. */
+html[data-theme="dark"] .pm-region { mix-blend-mode: screen; fill-opacity: 0.5; }
+html[data-theme="dark"] .pm-region.is-active { fill-opacity: 0.7; }
+html[data-theme="dark"] .pm-region.is-dim { fill-opacity: 0.08; }
+html[data-theme="dark"] .pm-label { fill: color-mix(in srgb, var(--c) 70%, #fff); }
+
+/* ---------- selected paper ---------- */
+.pm-detail { display: flex; flex-direction: column; min-width: 0; }
+.pm-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pm-muted);
+}
+.pm-detail-body { padding: 8px 14px 14px; }
+.pm-detail-body.has-more {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+}
+.pm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.pm-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--pm-accent);
+  background: color-mix(in srgb, var(--pm-accent) 11%, transparent);
+}
+.pm-badge.is-review {
+  color: var(--pm-review);
+  background: color-mix(in srgb, var(--pm-review) 13%, transparent);
+}
+.pm-role { font-size: 0.8rem; color: var(--pm-muted); }
+.pm-detail-title {
+  margin: 8px 0 6px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--pm-ink);
+}
+.pm-summary { margin: 0 0 8px; font-size: 0.85rem; line-height: 1.45; color: var(--pm-muted); }
+.pm-with { margin: 0 0 8px; font-size: 0.8rem; line-height: 1.35; color: var(--pm-muted); }
+.pm-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.pm-tag {
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--tag) 72%, #000);
+  background: color-mix(in srgb, var(--tag) 14%, transparent);
+}
+html[data-theme="dark"] .pm-tag { color: color-mix(in srgb, var(--tag) 70%, #fff); }
+.pm-note { margin: 0 0 10px; font-size: 0.78rem; font-style: italic; color: var(--pm-muted); }
+
+/* Research story (the panel's default) and area view. */
+ol.pm-story { margin: 6px 0 10px; padding: 0; list-style: none; }
+.pm-story li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 10px 18px;
+  border-left: 2px solid var(--pm-line);
+  margin-left: 5px;
+}
+.pm-story li:last-child { padding-bottom: 2px; border-left-color: transparent; }
+.pm-story li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c, var(--pm-muted));
+  box-shadow: 0 0 0 3px var(--pm-surface);
+}
+.pm-story-when {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pm-ink);
+}
+.pm-story-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 4px; }
+.pm-x { font-size: 0.8rem; color: var(--pm-muted); }
+.pm-story p { margin: 2px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--pm-muted); }
+/* Collaboration trajectory. */
+.pm-org-head { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; }
+.pm-org-head img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  object-fit: contain;
+  padding: 4px;
+  border-radius: 9px;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 1px var(--pm-line);
+}
+.pm-org-name { font-size: 1rem; font-weight: 700; line-height: 1.2; color: var(--pm-ink); }
+.pm-org-note { margin-top: 2px; font-size: 0.78rem; line-height: 1.3; color: var(--pm-muted); }
+.pm-traj li { padding-bottom: 6px; }
+.pm-traj-step {
+  display: block;
+  width: 100%;
+  margin: -3px 0 0 -6px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pm-traj-step:hover { background: color-mix(in srgb, var(--pm-accent) 7%, transparent); }
+.pm-traj-step:focus-visible { outline: 2px solid var(--pm-accent); }
+.pm-traj .pm-story-when { margin-bottom: 2px; font-size: 0.68rem; color: var(--pm-muted); }
+.pm-traj-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pm-ink);
+}
+
+button.pm-tag {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+button.pm-tag:hover { filter: saturate(1.4) brightness(0.95); }
+button.pm-tag:focus-visible { outline: 2px solid var(--pm-accent); outline-offset: 1px; }
+.pm-thesis-badge {
+  padding: 1px 7px;
+  border: 1px dashed var(--pm-muted);
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--pm-ink);
+}
+.pm-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-btn {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--pm-line);
+  border-radius: 8px;
+  font: 600 0.8rem "Source Sans 3", sans-serif;
+  color: var(--pm-ink);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* The theme colours every visited link (a:visited, one notch more specific
+   than a class), which turned "Open paper" blue-on-blue once a paper had been
+   opened. So each button colour below also names its :visited state. */
+.pm-btn:visited { color: var(--pm-ink); }
+.pm-btn:hover, .pm-btn:visited:hover { border-color: var(--pm-accent); color: var(--pm-accent); text-decoration: none; }
+.pm-btn-primary, .pm-btn-primary:visited { color: #fff; background: var(--pm-accent); border-color: var(--pm-accent); }
+.pm-btn-primary:hover, .pm-btn-primary:visited:hover { color: #fff; filter: brightness(1.08); }
+html[data-theme="dark"] .pm-btn-primary,
+html[data-theme="dark"] .pm-btn-primary:visited,
+html[data-theme="dark"] .pm-btn-primary:hover,
+html[data-theme="dark"] .pm-btn-primary:visited:hover { color: #0f1318; }
+.pm-btn-quiet, .pm-btn-quiet:visited { color: var(--pm-muted); }
+
+/* ---------- map header (title) and footer (legend centred, Reset on the right) ---------- */
+.pm-map-head {
+  order: 0;
+  padding: 6px 4px 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pm-muted);
+}
+.pub-map svg { order: 1; }
+.pm-map-foot {
+  order: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 2px 8px;
+}
+.pm-map-foot .pm-legend { grid-column: 2; }
+.pm-map-foot .pm-reset { grid-column: 3; justify-self: end; }
+/* Phone: no room to keep the legend centred beside the button. */
+@container (max-width: 480px) {
+  .pm-map-foot { grid-template-columns: 1fr auto; }
+  .pm-map-foot .pm-legend { grid-column: 1; justify-content: flex-start; gap: 3px 12px; }
+  .pm-map-foot .pm-reset { grid-column: 2; }
+}
+.pm-reset {
+  padding: 2px 10px;
+  border: 1px solid var(--pm-line);
+  border-radius: 999px;
+  font: 600 0.74rem "Source Sans 3", sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--pm-ink);
+  background: var(--pm-surface);
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.15s, color 0.15s;
+}
+.pm-reset:hover { border-color: var(--pm-accent); color: var(--pm-accent); }
+.pm-reset:focus-visible { outline: 2px solid var(--pm-accent); outline-offset: 2px; }
+.pm-reset.is-idle { opacity: 0.45; }
+
+.pm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px 18px;
+  padding: 2px 0;
+  font-size: 0.74rem;
+  line-height: 1.2;
+  color: var(--pm-muted);
+}
+.pm-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pm-key { display: inline-block; flex: none; border-radius: 50%; box-shadow: 0 0 0 2px var(--pm-surface); }
+.pm-key-first { width: 10px; height: 10px; background: var(--pm-first); }
+.pm-key-co { width: 8px; height: 8px; margin: 0 1px; background: var(--pm-co); }
+.pm-key-review { width: 9px; height: 9px; background: var(--pm-review); }
+
+/* ---------- bottom strip: collaborating institutions ---------- */
+/* Shows the institutions behind what is on screen; each logo is a button
+   that shows that collaboration (see pub-map.js). */
+.pm-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 84px;
+  padding: 6px 14px 7px;
+  border-top: 1px solid var(--pm-line);
+  background: var(--pm-soft);
+}
+.pm-foot-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pm-muted);
+}
+ul.pm-orgs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pm-orgs li {
+  width: 60px;
+  margin: 0;
+  animation: pm-fade 0.25s ease;
+  transition: opacity 0.2s;
+}
+.pm-orgs li.is-hidden { display: none; }
+.pm-orgs.has-active li:not(.is-active) { opacity: 0.45; }
+.pm-orgs.has-active li:hover { opacity: 1; }
+@keyframes pm-fade { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+.pm-orgs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font: 600 0.66rem/1.15 "Source Sans 3", sans-serif;
+  color: var(--pm-ink);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.pm-orgs button:hover { background: color-mix(in srgb, var(--pm-accent) 7%, transparent); }
+.pm-orgs button:focus-visible { outline: 2px solid var(--pm-accent); outline-offset: 1px; }
+.pm-orgs li.is-active button { background: color-mix(in srgb, var(--pm-accent) 12%, transparent); }
+.pm-orgs img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  padding: 3px;
+  border-radius: 8px;
+  background: #ffffff !important;   /* logos are made for a white ground */
+  box-shadow: 0 0 0 1px var(--pm-line);
+  transition: box-shadow 0.15s;
+}
+.pm-orgs button:hover img,
+.pm-orgs li.is-active img { box-shadow: 0 0 0 2px var(--pm-accent); }
+
+/* ---------- chips ---------- */
+/* Hidden until pub-map.js runs, so a failed script leaves no dead buttons. */
+.pub-topics { display: none; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.5rem; }
+.pub-topics.pm-ready { display: flex; }
+.pub-topics button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 2px 10px;
+  font: 500 0.86rem "Source Sans 3", sans-serif;
+  color: var(--text-secondary, #444);
+  background: transparent;
+  border: 1px solid var(--entry-divider-color, #ccc);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+.pub-topics button:hover {
+  border-color: var(--button-border, #2F73C0);
+  color: var(--button-border, #2F73C0);
+}
+.pub-topics button[aria-pressed="true"] {
+  border-color: var(--button-border, #2F73C0);
+  color: var(--button-border, #2F73C0);
+  background: color-mix(in srgb, var(--button-border, #2F73C0) 10%, transparent);
+  font-weight: 600;
+}
+.pub-topics button:focus-visible {
+  outline: 2px solid var(--button-border, #2F73C0);
+  outline-offset: 2px;
+}
+.pm-swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.pm-count { font-size: 0.8em; opacity: 0.6; font-variant-numeric: tabular-nums; }
+
+/* ---------- hover tip ---------- */
+.pm-tip {
+  position: absolute;
+  z-index: 2000;
+  display: none;
+  max-width: 280px;
+  padding: 7px 10px;
+  background: var(--pst-color-surface, #fff);
+  color: var(--text-primary, #1a1a1a);
+  border: 1px solid var(--entry-divider-color, #ddd);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  font-family: "Source Sans 3", sans-serif;
+  pointer-events: none;
+}
+.pm-tip-title { font-weight: 600; font-size: 0.86rem; line-height: 1.3; }
+.pm-tip-venue { margin-top: 2px; font-size: 0.78rem; color: var(--text-secondary, #666); }
+
+/* ---------- paper list ---------- */
+.paper-entry.pm-hidden { display: none; }
+.paper-entry.pm-flash { animation: pm-flash 1.6s ease; border-radius: 8px; }
+@keyframes pm-flash {
+  0%, 25% { background: color-mix(in srgb, var(--button-border, #2F73C0) 14%, transparent); }
+  100% { background: transparent; }
+}
+
+/* Institution logos on each card, above its buttons (added by pub-map.js). */
+.paper-orgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0.15rem 0 0.5rem;
+}
+.paper-org {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary, #555);
+}
+.paper-org img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  padding: 2px;
+  border-radius: 5px;
+  background: #ffffff !important;   /* logos are made for a white ground */
+  box-shadow: 0 0 0 1px var(--entry-divider-color, #ddd);
+}
+.paper-content > .paper-orgs:last-child { margin-bottom: 0; }
+
+/* Papers under review have no figure: a small status tag sits at the top of
+   the figure column instead. Two classes, to win over .thumbnail. */
+.thumbnail.thumb-pending {
+  align-self: start;
+  height: auto;
+  min-height: 0;
+  padding: 5px 0;
+  border: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #c2410c;
+  background: rgba(247, 103, 7, 0.1);
+}
+@media (max-width: 620px) {
+  .thumbnail.thumb-pending { justify-self: start; width: auto; padding: 3px 12px; }
+}
+html[data-theme="dark"] .thumbnail.thumb-pending { color: #ff922b; background: rgba(255, 146, 43, 0.12); }
+
+/* Phone: the label sits above the logos, and all six logos fit one row. */
+@container (max-width: 480px) {
+  ul.pm-orgs { gap: 4px; }
+  .pm-orgs li { width: 50px; }
+  .pm-orgs button { font-size: 0.6rem; }
+  .pm-orgs img { width: 28px; height: 28px; }
+}
+
+/* ---------- the atlas on other pages (#pub-atlas-embed) ---------- */
+/* "All publications", in the top-right corner of the panel. */
+.pm-detail-head > span { white-space: nowrap; }
+.pm-more {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--pm-accent);
+}
+.pm-more:visited { color: var(--pm-accent); }
+.pm-more:hover { text-decoration: underline; }
+.pub-atlas-embed { margin: 0.75rem 0 0; }
+/* Hold the atlas's height while it loads, so the page does not jump. */
+@media (min-width: 960px) { .pub-atlas-embed { min-height: 540px; } }
+.pm-embed-fallback { margin: 0; color: var(--text-secondary, #555); }
+.pub-atlas-embed { margin-bottom: 1.5rem; }
+.pm-story p a { color: inherit; text-decoration: underline; text-decoration-color: var(--pm-line); text-underline-offset: 2px; }
+.pm-story p a:hover { color: var(--pm-accent); }

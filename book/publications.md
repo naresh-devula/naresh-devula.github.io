@@ -12,9 +12,123 @@ ___
 <span class="corresponding">*</span> Corresponding Author(s). &nbsp;&nbsp; <span class="corresponding">&dagger;</span> Equal Contribution.
 Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ) and [DBLP](https://dblp.org/pid/359/4220.html).
 
+<!-- Research atlas + filter chips (drawn by _static/pub-map.js).
+     Areas: one chip each, with data-color, data-short (the map label) and
+     data-desc (shown when the area is chosen). data-anchor="center" puts an
+     area in the middle; the others go round a ring in chip order, with the
+     gap between the first and last at the top. data-label="inside" puts the
+     area's name inside its cloud instead of just outside; data-label-gap
+     (map units, default 5) moves an outside name nearer or further from its
+     cloud. data-thesis adds a badge
+     ("PhD Thesis") to that area's description in the panel.
+     Institutions: clicking a logo shows that collaboration's papers;
+     data-note is an optional line under its name.
+     The research story below is what the right-hand panel shows by default;
+     any data-topic inside it becomes a coloured tag that filters the map.
+     Papers list their areas in data-topics and institutions in data-orgs. -->
+<div id="pub-atlas" class="pub-atlas">
+  <div class="pm-grid">
+    <div id="pub-map" class="pub-map">
+      <div class="pm-map-head">Reliable and Trustworthy AI</div>
+      <div class="pm-map-foot">
+        <div class="pm-legend" aria-hidden="true">
+          <span><span class="pm-key pm-key-first"></span>First author</span>
+          <span><span class="pm-key pm-key-co"></span>Co-author</span>
+          <span><span class="pm-key pm-key-review"></span>Under review</span>
+        </div>
+        <button type="button" id="pub-reset" class="pm-reset" title="Show all papers">&#8634; Reset</button>
+      </div>
+    </div>
+    <aside id="pub-detail" class="pm-detail" aria-label="Research story and selected paper" aria-live="polite">
+      <div class="pm-detail-head">Research story</div>
+      <div class="pm-detail-body">
+        <ol class="pm-story">
+          <li>
+            <span class="pm-story-when">Now</span>
+            <span class="pm-story-tags"><button type="button" data-topic="provenance">Provenance</button><span class="pm-x">&times;</span><button type="button" data-topic="multimodal">Multimodal AI</button></span>
+            <span class="pm-story-tags"><button type="button" data-topic="reliability">Reliability</button><span class="pm-x">&times;</span><button type="button" data-topic="multimodal">Multimodal AI</button></span>
+            <p>Taking provenance and reliability from my PhD work on diffusion models into multimodal AI.</p>
+          </li>
+          <li>
+            <span class="pm-story-when">PhD thesis</span>
+            <span class="pm-story-tags"><button type="button" data-topic="diffusion">Diffusion Models</button></span>
+            <p><a href="https://slides.com/naresh-devula/phd-dissertation-slides">Controlling diffusion models</a> during generation, for provenance, interpretability and reliability.</p>
+          </li>
+          <li>
+            <span class="pm-story-when">MS thesis</span>
+            <span class="pm-story-tags"><button type="button" data-topic="multimodal">Multimodal Learning</button></span>
+            <p>Emotion recognition in conversations, from text, audio and video together.</p>
+          </li>
+        </ol>
+        <p class="pm-note">Click a dot or a logo to explore.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="pm-foot">
+    <span class="pm-foot-label">Collaborations</span>
+    <ul id="pub-orgs" class="pm-orgs" aria-label="Collaborating institutions">
+      <li data-org="adobe" data-name="Adobe Research" data-note="Research Scientist Intern, May 2026 to Nov 2026"><button type="button"><img src="figures/images/orgs/adobe.png" alt="">Adobe</button></li>
+      <li data-org="nvidia" data-name="NVIDIA"><button type="button"><img src="figures/images/orgs/nvidia.png" alt="">NVIDIA</button></li>
+      <li data-org="ub" data-name="University at Buffalo" data-note="PhD candidate, Computer Science and Engineering"><button type="button"><img src="figures/images/orgs/ub.png" alt="">UB</button></li>
+      <li data-org="jhu" data-name="Johns Hopkins University"><button type="button"><img src="figures/images/orgs/jhu.png" alt="">JHU</button></li>
+      <li data-org="asu" data-name="Arizona State University"><button type="button"><img src="figures/images/orgs/asu.png" alt="">ASU</button></li>
+      <li data-org="umbc" data-name="UMBC"><button type="button"><img src="figures/images/orgs/umbc.png" alt="">UMBC</button></li>
+    </ul>
+  </div>
+</div>
+<div id="pub-topics" class="pub-topics" data-default="all">
+  <button type="button" data-topic="all">All</button>
+  <button type="button" data-topic="first">First author</button>
+  <button type="button" data-topic="diffusion" data-color="#FAB005" data-short="Diffusion Models" data-anchor="center" data-label="inside" data-thesis="PhD Thesis"
+          data-desc="Controlling diffusion models while they generate: the subject of my PhD thesis, and the thread that connects most of the areas around it.">Diffusion Models &amp; Generative Control</button>
+  <button type="button" data-topic="provenance" data-color="#4C6EF5" data-short="Provenance &amp; Safety" data-label-gap="16"
+          data-desc="Watermarking generated content and protecting images from unauthorized use by generative models.">AI Provenance &amp; AI Safety</button>
+  <button type="button" data-topic="interpret" data-color="#AE3EC9" data-short="Interpretability" data-label-gap="-4"
+          data-desc="Making what a generative model has learned readable, and easier to edit.">Interpretability</button>
+  <button type="button" data-topic="continual" data-color="#E64980" data-short="Continual Learning"
+          data-desc="Teaching personalized diffusion models new concepts without forgetting the old ones.">Continual Learning</button>
+  <button type="button" data-topic="reliability" data-color="#82C91E" data-short="Reliability"
+          data-desc="Detecting and reducing hallucinations in generative and multimodal models.">Reliability &amp; Reasoning</button>
+  <button type="button" data-topic="multimodal" data-color="#15AABF" data-short="Multimodal AI" data-label="inside" data-thesis="MS Thesis"
+          data-desc="Learning from text, audio and video together: the subject of my MS thesis, and now the setting for my work on provenance and reliability.">Multimodal Learning</button>
+</div>
 
 
-<div class="paper-entry">
+
+<div class="paper-entry" data-status="review" data-role="First author" data-topics="provenance multimodal" data-orgs="adobe ub">
+  <div class="thumbnail thumb-pending" aria-hidden="true">Under review</div>
+  <div class="paper-content">
+    <div class="paper-title">Joint watermarking of audio and video streams</div>
+    <div class="paper-authors">First author</div>
+  </div>
+</div>
+
+<div class="paper-entry" data-status="review" data-role="First author" data-topics="provenance diffusion" data-orgs="nvidia ub">
+  <div class="thumbnail thumb-pending" aria-hidden="true">Under review</div>
+  <div class="paper-content">
+    <div class="paper-title">Tamper-resistant watermarks for AI-generated video</div>
+    <div class="paper-authors">First author</div>
+  </div>
+</div>
+
+<div class="paper-entry" data-status="review" data-role="Co-author" data-topics="provenance diffusion" data-orgs="jhu adobe ub">
+  <div class="thumbnail thumb-pending" aria-hidden="true">Under review</div>
+  <div class="paper-content">
+    <div class="paper-title">Concept-level provenance for image and video generation</div>
+    <div class="paper-authors">Co-author</div>
+  </div>
+</div>
+
+<div class="paper-entry" data-status="review" data-role="Co-author" data-topics="multimodal reliability" data-orgs="ub">
+  <div class="thumbnail thumb-pending" aria-hidden="true">Under review</div>
+  <div class="paper-content">
+    <div class="paper-title">Adaptive re-examination for multimodal LLMs on medical images</div>
+    <div class="paper-authors">Co-author</div>
+  </div>
+</div>
+
+<div class="paper-entry" data-topics="interpret diffusion" data-orgs="adobe ub"
+     data-summary="Improves editability and interpretability of hard prompt inversion in diffusion language models through token-to-token similarity reduction.">
   <img src="figures/publications/cvpr_2026.png" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">
@@ -32,7 +146,8 @@ Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ)
   </div>
 </div>
 
-<div class="paper-entry">
+<div class="paper-entry" data-topics="continual diffusion" data-orgs="ub"
+     data-summary="Continual concept learning for diffusion generators using parent–child hierarchical relationships to reduce forgetting.">
   <img src="figures/publications/arjun_hyperbolic.png" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">
@@ -49,7 +164,8 @@ Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ)
   </div>
 </div>
 
-<div class="paper-entry">
+<div class="paper-entry" data-topics="continual diffusion" data-orgs="ub"
+     data-summary="Continual personalization of diffusion models through concept consolidation and knowledge transfer.">
   <img src="figures/publications/wacv_26.png" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">
@@ -66,7 +182,8 @@ Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ)
   </div>
 </div>
 
-<div class="paper-entry">
+<div class="paper-entry" data-topics="reliability diffusion" data-orgs="asu ub"
+     data-summary="Self-verification and targeted refinement to mitigate hallucinations during diffusion-language-model generation.">
   <img src="figures/publications/colm_26.png" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">
@@ -83,7 +200,8 @@ Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ)
   </div>
 </div>
 
-<div class="paper-entry">
+<div class="paper-entry" data-topics="reliability diffusion" data-orgs="ub"
+     data-summary="Inference-time score modulation to improve the reliability of diffusion image generation.">
   <img src="figures/publications/score_control_26.png" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">
@@ -100,7 +218,8 @@ Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ)
   </div>
 </div>
 
-<div class="paper-entry">
+<div class="paper-entry" data-topics="provenance diffusion" data-orgs="adobe umbc ub"
+     data-summary="Protects image content against unauthorized latent-diffusion personalization with trajectory-shifted perturbations.">
   <img src="figures/publications/acm-mm-25.jpeg" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">
@@ -118,7 +237,8 @@ Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ)
   </div>
 </div>
 
-<div class="paper-entry">
+<div class="paper-entry" data-topics="provenance diffusion" data-orgs="adobe ub"
+     data-summary="Uses the text encoder to control object-level watermarking in image generation.">
   <img src="figures/publications/watermarking.png" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">
@@ -137,7 +257,8 @@ Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ)
   </div>
 </div>
 
-<div class="paper-entry">
+<div class="paper-entry" data-topics="multimodal reliability" data-orgs="ub"
+     data-summary="Robust multimodal emotion recognition with adaptive fusion and shared representations when input modalities are missing.">
   <img src="figures/publications/icme.jpg" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">
@@ -154,7 +275,8 @@ Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ)
   </div>
 </div>
 
-<div class="paper-entry">
+<div class="paper-entry" data-role="First author" data-topics="multimodal" data-orgs="ub"
+     data-summary="Multimodal teacher–peer knowledge distillation for multi-label emotion analysis in conversations.">
   <img src="figures/publications/acm-mm-23.png" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">
@@ -171,7 +293,8 @@ Also on [Google Scholar](https://scholar.google.com/citations?user=20vLrzMAAAAJ)
   </div>
 </div>
 
-<div class="paper-entry">
+<div class="paper-entry" data-topics="multimodal" data-orgs="ub"
+     data-summary="Adaptive cross-modal attention and multimodal fusion for speaker emotion recognition in group conversations.">
   <img src="figures/publications/bigmm-23-teaser.png" alt="Paper thumbnail" class="thumbnail">
   <div class="paper-content">
     <div class="paper-title">

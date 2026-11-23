@@ -18,10 +18,12 @@ html:
   extra_css:
     - "_static/color.css"
     - "_static/remotion-embed.css"
+    - "_static/pub-map.css"
   extra_js:
     - "_static/analytics.js"
     - "_static/remotion-embed.js"
     - "_static/external-links.js"
+    - "_static/pub-map.js"
 
 sphinx:
   config:
@@ -60,6 +62,11 @@ sphinx:
         thebe: true
         colab_url: "https://colab.research.google.com"
       collapse_navigation: true
+      # One line under every page. The research map on the home and
+      # publications pages follows Jing Shi's site, so it is credited here.
+      # (Set here, not as html.extra_footer: this html_theme_options block
+      # replaces the one Jupyter Book would build from html.*.)
+      extra_footer: '<p class="site-credit">Research map design inspired by <a href="https://jingshilab.com/" target="_blank" rel="noopener noreferrer">Jing Shi</a>.</p>'
     html_show_copyright: false
     html_last_updated_fmt: "%B %-d, %Y"
     html_static_path: ["figures", "_static"]
