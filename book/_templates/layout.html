@@ -12,7 +12,7 @@
     name there wastes the most valuable line on the page. Give the home page a
     real title and leave every other page's suffix alone. -#}
 {% block htmltitle %}
-{%- if pagename == 'intro' -%}
+{%- if pagename == root_doc -%}
 <title>Naresh Kumar Devulapally | PhD Candidate, University at Buffalo</title>
 {%- else -%}
 {{ super() }}

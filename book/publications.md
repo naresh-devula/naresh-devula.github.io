@@ -1,7 +1,7 @@
 # 📃 Publications
 
 <div class="nav-links">
-  <a href="./intro.html">About Me</a>
+  <a href="./index.html">About Me</a>
   <a href="./publications.html">Publications</a>
   <a href="./course_notes/my-teaching-philosophy.html">My Teaching</a>
   <a class="nav-resume" href="/resume.html" target="_blank" rel="noopener noreferrer">Resume</a>

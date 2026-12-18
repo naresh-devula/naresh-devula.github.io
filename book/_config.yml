@@ -74,6 +74,11 @@ sphinx:
       chtml:
         mtextInheritFont: true
 
+  # Canonical, og:url and sitemap entry for the home page say "/", not
+  # "/index.html". See _ext/home_url.py.
+  local_extensions:
+    home_url: _ext
+
   extra_extensions:
     - sphinx_sitemap
     - sphinxext.opengraph
